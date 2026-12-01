@@ -1,0 +1,6 @@
+{
+  "name": "TrilhaFoco",
+  "description": "Gerencie habilidades, temas de estudo, desafios práticos, PDFs, links do YouTube e materiais de apoio com cronômetro por tópico e estatísticas detalhadas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,217 @@
+import { WorkspaceData } from '../types/study';
+import { toLocalDateKey } from './format';
+
+export function createInitialWorkspace(): WorkspaceData {
+  const now = Date.now();
+  const dayMs = 24 * 60 * 60 * 1000;
+
+  const skill1Id = 'skill_react_mobile';
+  const skill2Id = 'skill_ingles_tecnico';
+
+  const topic1Id = 'topic_hooks_estado';
+  const topic2Id = 'topic_capacitor_apk';
+  const topic3Id = 'topic_offline_indexeddb';
+  const topic4Id = 'topic_listening_docs';
+
+  return {
+    version: 1,
+    skills: [
+      {
+        id: skill1Id,
+        name: 'Desenvolvimento Mobile com React',
+        category: 'Engenharia de Software',
+        description: 'Dominar arquitetura offline-first, cronômetros precisos e empacotamento Android via Capacitor.',
+        targetHours: 24,
+        createdAt: now - 7 * dayMs,
+      },
+      {
+        id: skill2Id,
+        name: 'Inglês Técnico para Documentação',
+        category: 'Idiomas',
+        description: 'Leitura fluida de RFCs, changelogs e acompanhamento de palestras técnicas sem legenda.',
+        targetHours: 15,
+        createdAt: now - 5 * dayMs,
+      },
+    ],
+    topics: [
+      {
+        id: topic1Id,
+        skillId: skill1Id,
+        title: 'Estado Assíncrono e Hooks Customizados',
+        notes: 'Revisar padrões de limpeza de efeitos, sincronização com localStorage e cálculo de tempo decorrido por timestamp.',
+        status: 'concluido',
+        targetMinutes: 120,
+        totalSeconds: 8100,
+        order: 1,
+        createdAt: now - 6 * dayMs,
+      },
+      {
+        id: topic2Id,
+        skillId: skill1Id,
+        title: 'Empacotamento Web para APK Android (Capacitor)',
+        notes: 'Configurar build de produção do Vite, manifest PWA, ícones adaptativos e WebView segura no Android.',
+        status: 'em_progresso',
+        targetMinutes: 150,
+        totalSeconds: 5400,
+        order: 2,
+        createdAt: now - 4 * dayMs,
+      },
+      {
+        id: topic3Id,
+        skillId: skill1Id,
+        title: 'Armazenamento Offline de Arquivos com IndexedDB',
+        notes: 'Persistir arquivos PDF em formato binário (Blob) e criar mecanismo de exportação JSON.',
+        status: 'pendente',
+        targetMinutes: 90,
+        totalSeconds: 1800,
+        order: 3,
+        createdAt: now - 2 * dayMs,
+      },
+      {
+        id: topic4Id,
+        skillId: skill2Id,
+        title: 'Leitura Ativa de Documentação Oficial',
+        notes: 'Anotar 15 expressões técnicas por sessão e resumir em português o comportamento de APIs.',
+        status: 'em_progresso',
+        targetMinutes: 180,
+        totalSeconds: 4200,
+        order: 1,
+        createdAt: now - 3 * dayMs,
+      },
+    ],
+    challenges: [
+      {
+        id: 'chal_1',
+        skillId: skill1Id,
+        topicId: topic1Id,
+        title: 'Construir cronômetro resiliente a suspensão da aba',
+        description: 'Calcular o tempo decorrido usando Date.now() em vez de incrementar contador a cada segundo.',
+        difficulty: 'medio',
+        completed: true,
+        completedAt: now - 3 * dayMs,
+        createdAt: now - 6 * dayMs,
+      },
+      {
+        id: 'chal_2',
+        skillId: skill1Id,
+        topicId: topic2Id,
+        title: 'Gerar build de produção e testar offline no celular',
+        description: 'Publicar no GitHub e validar instalação na tela inicial ou compilação via Capacitor.',
+        difficulty: 'intenso',
+        completed: false,
+        createdAt: now - 4 * dayMs,
+      },
+      {
+        id: 'chal_3',
+        skillId: skill1Id,
+        topicId: topic3Id,
+        title: 'Salvar e visualizar um PDF acima de 2 MB sem travar',
+        description: 'Usar object URL com revogação adequada após fechar o leitor.',
+        difficulty: 'leve',
+        completed: false,
+        createdAt: now - 2 * dayMs,
+      },
+      {
+        id: 'chal_4',
+        skillId: skill2Id,
+        topicId: topic4Id,
+        title: 'Ler guia completo da MDN sobre IndexedDB sem tradutor',
+        description: 'Extrair 10 termos novos e registrar resumo prático.',
+        difficulty: 'medio',
+        completed: true,
+        completedAt: now - 1 * dayMs,
+        createdAt: now - 3 * dayMs,
+      },
+    ],
+    materials: [
+      {
+        id: 'mat_1',
+        skillId: skill1Id,
+        topicId: topic2Id,
+        type: 'link',
+        title: 'Documentação Oficial Capacitor Android',
+        url: 'https://capacitorjs.com/docs/android',
+        content: 'Guia de configuração do projeto Android e geração de APK.',
+        completed: true,
+        createdAt: now - 4 * dayMs,
+      },
+      {
+        id: 'mat_2',
+        skillId: skill1Id,
+        topicId: topic2Id,
+        type: 'nota',
+        title: 'Checklist antes de gerar o APK',
+        content: '1. Rodar npm run build\n2. Executar npx cap sync android\n3. Validar permissões de armazenamento e orientação na WebView.',
+        completed: false,
+        createdAt: now - 2 * dayMs,
+      },
+      {
+        id: 'mat_3',
+        skillId: skill2Id,
+        topicId: topic4Id,
+        type: 'link',
+        title: 'MDN Web Docs — Using IndexedDB',
+        url: 'https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Using_IndexedDB',
+        content: 'Referência principal para leitura técnica em inglês.',
+        completed: false,
+        createdAt: now - 3 * dayMs,
+      },
+    ],
+    sessions: [
+      {
+        id: 'sess_1',
+        skillId: skill1Id,
+        topicId: topic1Id,
+        startedAt: now - 5 * dayMs,
+        endedAt: now - 5 * dayMs + 4500 * 1000,
+        durationSeconds: 4500,
+        dateKey: toLocalDateKey(now - 5 * dayMs),
+      },
+      {
+        id: 'sess_2',
+        skillId: skill1Id,
+        topicId: topic1Id,
+        startedAt: now - 4 * dayMs,
+        endedAt: now - 4 * dayMs + 3600 * 1000,
+        durationSeconds: 3600,
+        dateKey: toLocalDateKey(now - 4 * dayMs),
+      },
+      {
+        id: 'sess_3',
+        skillId: skill1Id,
+        topicId: topic2Id,
+        startedAt: now - 3 * dayMs,
+        endedAt: now - 3 * dayMs + 5400 * 1000,
+        durationSeconds: 5400,
+        dateKey: toLocalDateKey(now - 3 * dayMs),
+      },
+      {
+        id: 'sess_4',
+        skillId: skill2Id,
+        topicId: topic4Id,
+        startedAt: now - 2 * dayMs,
+        endedAt: now - 2 * dayMs + 2700 * 1000,
+        durationSeconds: 2700,
+        dateKey: toLocalDateKey(now - 2 * dayMs),
+      },
+      {
+        id: 'sess_5',
+        skillId: skill1Id,
+        topicId: topic3Id,
+        startedAt: now - 1 * dayMs,
+        endedAt: now - 1 * dayMs + 1800 * 1000,
+        durationSeconds: 1800,
+        dateKey: toLocalDateKey(now - 1 * dayMs),
+      },
+      {
+        id: 'sess_6',
+        skillId: skill2Id,
+        topicId: topic4Id,
+        startedAt: now - 3 * 60 * 60 * 1000,
+        endedAt: now - 2 * 60 * 60 * 1000 - 30 * 60 * 1000,
+        durationSeconds: 1500,
+        dateKey: toLocalDateKey(now),
+      },
+    ],
+  };
+}
